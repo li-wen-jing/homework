@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: url("b7cbda4d167472b26dfc4a95b1d3821.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+/* 左上角LOGO */
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            z-index: 999;
+        }
+         .logo img {
+            max-height: 55px;       
+            max-width: 300px;        
+            height: 8vh;             
+            width: auto;             
+            mix-blend-mode: multiply;
+            filter: contrast(1.2);
+}
+        .register-form {
+            background: #fff;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .form-title {
+            text-align: center;
+            font-size: 26px;
+            color: #222;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .form-group label {
+            width: 70px;
+            font-size: 14px;
+            color: #333;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group input[type="tel"],
+        .form-group input[type="email"],
+        .form-group input[type="date"],
+        .form-group select,
+        .form-group textarea {
+            flex: 1;
+            height: 36px;
+            padding: 0 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        input[type="date"]:invalid {
+            color: transparent;
+        }
+        input[type="date"]:valid {
+            color: #333;
+        }
+        .form-group textarea {
+            flex: 1;
+            height: 80px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            resize: vertical;
+        }
+        .gender-group, .hobby-group {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+        }
+        .hobby-group {
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .btn-group {
+            margin-top: 25px;
+        }
+        .btn {
+            padding: 10px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-confirm {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            background: #38b000;
+            color: #fff;
+            font-size: 16px;
+        }
+        .link-text {
+    text-align: center; /* 文字水平居中 */
+    margin-top: 20px;
+    font-size: 15px;
+    color: #666;
+}
+        .link-text a {
+    color: #38b000;
+    text-decoration: none;
+}
+    </style>
+</head>
+<body>
+ <!-- 左上角LOGO -->
+    <div class="logo">
+        <img src="59b3aefa8b959d42854ca3b6d15c7ad.png" alt="兰州理工大学">
+    </div>
+    <div class="register-form">
+        <h2 class="form-title">用户注册</h2>
+        <form id="registerForm" onsubmit="return checkRegister(event)">
+            <!-- 账号 -->
+            <div class="form-group">
+                <label>账号：</label>
+                <input type="text" id="regUser" placeholder="请输入用户名" required>
+            </div>
+            <!-- 密码 -->
+            <div class="form-group">
+                <label>密码：</label>
+                <input type="password" id="regPwd" placeholder="请输入密码" required>
+            </div>
+            <!-- 确认密码 -->
+            <div class="form-group">
+                <label>确认密码：</label>
+                <input type="password" id="regPwd2" placeholder="请输入确认密码" required>
+            </div>
+            <!-- 邮箱 -->
+            <div class="form-group">
+                <label>邮箱：</label>
+                <input type="email" id="regEmail" placeholder="请输入电子邮箱" required>
+            </div>
+            <!-- 电话 -->
+            <div class="form-group">
+                <label>电话：</label>
+                <input type="tel" id="regPhone" placeholder="请输入联系电话" required>
+            </div>
+            <div class="form-group">
+                <label>生日：</label>
+                <input type="date" id="birthday" required>
+            </div>
+            <!-- 性别 -->
+            <div class="form-group">
+                <label>性别：</label>
+                <div class="gender-group">
+                    <label><input type="radio" name="gender" checked> 男</label>
+                    <label><input type="radio" name="gender"> 女</label>
+                </div>
+            </div>
+            <!-- 爱好 -->
+            <div class="form-group">
+                <label>爱好：</label>
+                <div class="hobby-group">
+                    <label><input type="checkbox" name="hobby"> 看书</label>
+                    <label><input type="checkbox" name="hobby"> 音乐</label>
+                    <label><input type="checkbox" name="hobby"> 电影</label>
+                    <label><input type="checkbox" name="hobby"> 跑步</label>
+                    <label><input type="checkbox" name="hobby"> 旅游</label>
+                </div>
+            </div>
+            <!-- 介绍 -->
+            <div class="form-group">
+                <label>介绍：</label>
+                <textarea placeholder="请输入介绍内容"></textarea>
+            </div>
+            <!-- 按钮 -->
+            <div class="btn-group">
+                <button type="submit" class="btn btn-confirm">注册</button>
+        </div>
+        </form>
+        <div class="link-text">
+              已有账号？<a href="index.html">登录</a>
+        </div>
+    </div>
+    <script>
+        function checkRegister(event) {
+        	event.preventDefault();
+            let pwd = document.getElementById("regPwd").value;
+            let pwd2 = document.getElementById("regPwd2").value;
+            let email = document.getElementById("regEmail").value;
+            let phone = document.getElementById("regPhone").value;
+
+            if (pwd !== pwd2) {
+                alert("两次密码不一致！");
+                return false;
+            }
+            let emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailReg.test(email)) {
+                alert("请输入正确的邮箱格式！");
+                return false;
+            }
+            let phoneReg = /^1[3-9]\d{9}$/;
+            if (!phoneReg.test(phone)) {
+                alert("请输入有效的11位手机号！");
+                return false;
+            }
+            alert("注册成功！请登录");
+            window.location.href = "index.html"; // 注册成功后跳转到登录页
+            return false;
+        }
+    </script>
+</body>
+</html>
